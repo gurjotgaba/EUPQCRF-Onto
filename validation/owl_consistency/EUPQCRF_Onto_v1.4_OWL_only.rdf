@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#vendorPQCScore">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Vendor"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#hasMigrationPlanning">
+    <rdfs:range rdf:resource="http://pqc-demo/ontology#MigrationPlanning"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Organisation"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#migrationScore">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#MigrationPlanning"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#hasReadinessStage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Organisation"/>
+    <rdfs:range rdf:resource="http://pqc-demo/ontology#ReadinessStage"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#Telecom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#Sector"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#hasRecommendedAction">
+    <rdfs:range rdf:resource="http://pqc-demo/ontology#Recommendation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Organisation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#hasRiskAssessment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="http://pqc-demo/ontology#RiskAssessment"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Organisation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology">
+    <owl:versionInfo>1.4</owl:versionInfo>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:comment>Version 1.4 final-candidate proof of concept. Cryptographic Inventory, Vendor and Supply Chain, and Crypto-Agility are treated as upstream readiness conditions in the executable dependency cascade. Weakness in any of the three can infer an adjusted Risk value, which can propagate to adjusted Migration and migration-readiness stage. Sector-aware priority reasoning covers Healthcare, Finance, and Aviation and does not alter readiness scores or stages.</rdfs:comment>
+    <owl:versionIRI rdf:resource="http://pqc-demo/ontology/1.4"/>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#inventoryScore">
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#CryptoInventory"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#HighMigrationPriority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#SectorPriority"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#hasSectorPriority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>Schema support for linking sectors to sector-specific priorities; not populated in the current Healthcare demonstration.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Sector"/>
+    <rdfs:range rdf:resource="http://pqc-demo/ontology#SectorPriority"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#TransitionReadyStage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#ReadinessStage"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6af9ecbee18945f08b927f7779f002a2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="N9234adc42d5b4836a1b2aadba816af2b"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#DevelopingStage">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#ReadinessStage"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2fd64c3ca6e84836af43debc0727d622">
+    <rdf:first rdf:resource="http://pqc-demo/ontology#AdvancedStage"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#hasCryptoAgility">
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Organisation"/>
+    <rdfs:range rdf:resource="http://pqc-demo/ontology#CryptoAgility"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#AdvancedStage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#ReadinessStage"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#HighRiskPriority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#SectorPriority"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#hasReadinessIssue">
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Organisation"/>
+    <rdfs:range rdf:resource="http://pqc-demo/ontology#ReadinessIssue"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#PrioritiseMigrationPlanning">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#PriorityRecommendation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#InitialStage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#ReadinessStage"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#WeakCryptoAgilityIssue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#ReadinessIssue"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#adjustedRiskScore">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#RiskAssessment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#Academia">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#Sector"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#migrationReadinessLow">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#MigrationPlanning"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#adjustedMigrationScore">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#MigrationPlanning"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#Aviation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#Sector"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#PrioritiseVendorAssessment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#PriorityRecommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#PriorityRecommendation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#WeakInventoryIssue">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#ReadinessIssue"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#PrioritiseRiskAssessment">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#PriorityRecommendation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#hasVendor">
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Organisation"/>
+    <rdfs:range rdf:resource="http://pqc-demo/ontology#Vendor"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#PrioritiseCryptoInventory">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#PriorityRecommendation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#vendorUsesNonPQC">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Vendor"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#CompleteCryptoInventory">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#Recommendation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#ConstrainedMigrationIssue">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#ReadinessIssue"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#riskScore">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#RiskAssessment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#CryptoAgility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf1c6639b4ce54b19a8c15323e996e3ee">
+    <rdf:rest rdf:nodeID="N2fd64c3ca6e84836af43debc0727d622"/>
+    <rdf:first rdf:resource="http://pqc-demo/ontology#TransitionReadyStage"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#HighLegalPriority">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#SectorPriority"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#hasInventory">
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="http://pqc-demo/ontology#CryptoInventory"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Organisation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#HighVendorPriority">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#SectorPriority"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#MigrationPlanning">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#ReadinessStage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#hasPriorityRecommendation">
+    <rdfs:range rdf:resource="http://pqc-demo/ontology#PriorityRecommendation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Organisation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#inventoryComplete">
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#CryptoInventory"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#WeakVendorReadinessIssue">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#ReadinessIssue"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#Sector">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#AssessVendorPQCReadiness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#Recommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#PrioritiseLegalCompliance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#PriorityRecommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#SectorPriority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Represents sector-specific priority concepts prepared for extensibility; current prioritisation is implemented through Healthcare SWRL rules.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#PrioritiseCryptoAgility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://pqc-demo/ontology#PriorityRecommendation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#riskAssessmentComplete">
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#RiskAssessment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#Organisation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#belongsToSector">
+    <rdfs:range rdf:resource="http://pqc-demo/ontology#Sector"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#Organisation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#RiskAssessment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N99f642888f1245a6837b2bff3aaf66ef">
+    <rdf:rest rdf:nodeID="Nf1c6639b4ce54b19a8c15323e996e3ee"/>
+    <rdf:first rdf:resource="http://pqc-demo/ontology#DevelopingStage"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#Healthcare">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#Sector"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:comment>Healthcare is the sector instantiated and demonstrated in the current proof-of-concept scenarios.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#ImproveCryptoAgility">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#Recommendation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#ImproveMigrationPlanning">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#Recommendation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#Finance">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#Sector"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9234adc42d5b4836a1b2aadba816af2b">
+    <rdf:first rdf:resource="http://pqc-demo/ontology#InitialStage"/>
+    <rdf:rest rdf:nodeID="N99f642888f1245a6837b2bff3aaf66ef"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#EnergyOT">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#Sector"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdfs:comment>Energy/OT is retained as conceptual sector vocabulary but is not operationally demonstrated in version 1.2.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#CryptoInventory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#cryptoAgilityScore">
+    <rdfs:domain rdf:resource="http://pqc-demo/ontology#CryptoAgility"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#HighAgilityPriority">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#SectorPriority"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#Recommendation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#ReadinessIssue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#HighInventoryPriority">
+    <rdf:type rdf:resource="http://pqc-demo/ontology#SectorPriority"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://pqc-demo/ontology#Vendor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+</rdf:RDF>

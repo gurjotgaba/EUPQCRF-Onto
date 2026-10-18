@@ -1,0 +1,1589 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pqc: <http://pqc-demo/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix swrla: <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://pqc-demo/ontology> a owl:Ontology ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Version 1.4 final-candidate proof of concept. Cryptographic Inventory, Vendor and Supply Chain, and Crypto-Agility are treated as upstream readiness conditions in the executable dependency cascade. Weakness in any of the three can infer an adjusted Risk value, which can propagate to adjusted Migration and migration-readiness stage. Sector-aware priority reasoning covers Healthcare, Finance, and Aviation and does not alter readiness scores or stages." ;
+    owl:versionIRI <http://pqc-demo/ontology/1.4> ;
+    owl:versionInfo "1.4" .
+
+pqc:Academia a pqc:Sector,
+        owl:NamedIndividual .
+
+pqc:ConstrainedMigrationIssue a pqc:ReadinessIssue,
+        owl:NamedIndividual .
+
+pqc:EnergyOT a pqc:Sector,
+        owl:NamedIndividual ;
+    rdfs:comment "Energy/OT is retained as conceptual sector vocabulary but is not operationally demonstrated in version 1.2." .
+
+pqc:HighAgilityPriority a pqc:SectorPriority,
+        owl:NamedIndividual .
+
+pqc:HighInventoryPriority a pqc:SectorPriority,
+        owl:NamedIndividual .
+
+pqc:HighLegalPriority a pqc:SectorPriority,
+        owl:NamedIndividual .
+
+pqc:HighMigrationPriority a pqc:SectorPriority,
+        owl:NamedIndividual .
+
+pqc:HighRiskPriority a pqc:SectorPriority,
+        owl:NamedIndividual .
+
+pqc:HighVendorPriority a pqc:SectorPriority,
+        owl:NamedIndividual .
+
+pqc:ImproveMigrationPlanning a pqc:Recommendation,
+        owl:NamedIndividual .
+
+pqc:PrioritiseLegalCompliance a pqc:PriorityRecommendation,
+        owl:NamedIndividual .
+
+pqc:PrioritiseMigrationPlanning a pqc:PriorityRecommendation,
+        owl:NamedIndividual .
+
+pqc:PrioritiseRiskAssessment a pqc:PriorityRecommendation,
+        owl:NamedIndividual .
+
+pqc:Telecom a pqc:Sector,
+        owl:NamedIndividual .
+
+pqc:hasSectorPriority a owl:ObjectProperty ;
+    rdfs:comment "Schema support for linking sectors to sector-specific priorities; not populated in the current Healthcare demonstration." ;
+    rdfs:domain pqc:Sector ;
+    rdfs:range pqc:SectorPriority .
+
+pqc:migrationScore a owl:DatatypeProperty ;
+    rdfs:domain pqc:MigrationPlanning ;
+    rdfs:range xsd:integer .
+
+pqc:riskScore a owl:DatatypeProperty ;
+    rdfs:domain pqc:RiskAssessment ;
+    rdfs:range xsd:integer .
+
+swrla:isRuleEnabled a owl:AnnotationProperty .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/is> a swrl:Variable .
+
+pqc:AssessVendorPQCReadiness a pqc:Recommendation,
+        owl:NamedIndividual .
+
+pqc:CompleteCryptoInventory a pqc:Recommendation,
+        owl:NamedIndividual .
+
+pqc:ImproveCryptoAgility a pqc:Recommendation,
+        owl:NamedIndividual .
+
+pqc:vendorUsesNonPQC a owl:DatatypeProperty ;
+    rdfs:domain pqc:Vendor ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+pqc:AdvancedStage a pqc:ReadinessStage,
+        owl:NamedIndividual .
+
+pqc:DevelopingStage a pqc:ReadinessStage,
+        owl:NamedIndividual .
+
+pqc:InitialStage a pqc:ReadinessStage,
+        owl:NamedIndividual .
+
+pqc:TransitionReadyStage a pqc:ReadinessStage,
+        owl:NamedIndividual .
+
+pqc:inventoryComplete a owl:DatatypeProperty ;
+    rdfs:domain pqc:CryptoInventory ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+pqc:migrationReadinessLow a owl:DatatypeProperty ;
+    rdfs:domain pqc:MigrationPlanning ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/iscore> a swrl:Variable .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/vscore> a swrl:Variable .
+
+pqc:Healthcare a pqc:Sector,
+        owl:NamedIndividual ;
+    rdfs:comment "Healthcare is the sector instantiated and demonstrated in the current proof-of-concept scenarios." .
+
+pqc:PrioritiseCryptoInventory a pqc:PriorityRecommendation,
+        owl:NamedIndividual .
+
+pqc:hasRecommendedAction a owl:ObjectProperty ;
+    rdfs:domain pqc:Organisation ;
+    rdfs:range pqc:Recommendation .
+
+pqc:Aviation a pqc:Sector,
+        owl:NamedIndividual .
+
+pqc:Finance a pqc:Sector,
+        owl:NamedIndividual .
+
+pqc:PrioritiseCryptoAgility a pqc:PriorityRecommendation,
+        owl:NamedIndividual .
+
+pqc:PrioritiseVendorAssessment a pqc:PriorityRecommendation,
+        owl:NamedIndividual .
+
+pqc:hasReadinessStage a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain pqc:Organisation ;
+    rdfs:range pqc:ReadinessStage .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ascore> a swrl:Variable .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ins> a swrl:Variable .
+
+pqc:ReadinessIssue a owl:Class .
+
+pqc:ReadinessStage a owl:Class .
+
+pqc:Recommendation a owl:Class .
+
+pqc:cryptoAgilityScore a owl:DatatypeProperty ;
+    rdfs:domain pqc:CryptoAgility ;
+    rdfs:range xsd:integer .
+
+pqc:hasCryptoAgility a owl:ObjectProperty ;
+    rdfs:domain pqc:Organisation ;
+    rdfs:range pqc:CryptoAgility .
+
+pqc:riskAssessmentComplete a owl:DatatypeProperty ;
+    rdfs:domain pqc:RiskAssessment ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+pqc:adjustedMigrationScore a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain pqc:MigrationPlanning ;
+    rdfs:range xsd:integer .
+
+pqc:adjustedRiskScore a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain pqc:RiskAssessment ;
+    rdfs:range xsd:integer .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ags> a swrl:Variable .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/vs> a swrl:Variable .
+
+pqc:CryptoAgility a owl:Class .
+
+pqc:PriorityRecommendation a owl:Class .
+
+pqc:SectorPriority a owl:Class ;
+    rdfs:comment "Represents sector-specific priority concepts prepared for extensibility; current prioritisation is implemented through Healthcare SWRL rules." .
+
+pqc:inventoryScore a owl:DatatypeProperty ;
+    rdfs:domain pqc:CryptoInventory ;
+    rdfs:range xsd:integer .
+
+pqc:vendorPQCScore a owl:DatatypeProperty ;
+    rdfs:domain pqc:Vendor ;
+    rdfs:range xsd:integer .
+
+pqc:MigrationPlanning a owl:Class .
+
+pqc:RiskAssessment a owl:Class .
+
+pqc:Sector a owl:Class .
+
+pqc:hasMigrationPlanning a owl:ObjectProperty ;
+    rdfs:domain pqc:Organisation ;
+    rdfs:range pqc:MigrationPlanning ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+pqc:hasVendor a owl:ObjectProperty ;
+    rdfs:domain pqc:Organisation ;
+    rdfs:range pqc:Vendor ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+pqc:WeakCryptoAgilityIssue a pqc:ReadinessIssue,
+        owl:NamedIndividual .
+
+pqc:WeakInventoryIssue a pqc:ReadinessIssue,
+        owl:NamedIndividual .
+
+pqc:WeakVendorReadinessIssue a pqc:ReadinessIssue,
+        owl:NamedIndividual .
+
+pqc:hasInventory a owl:ObjectProperty ;
+    rdfs:domain pqc:Organisation ;
+    rdfs:range pqc:CryptoInventory ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+pqc:Vendor a owl:Class .
+
+pqc:belongsToSector a owl:ObjectProperty ;
+    rdfs:domain pqc:Organisation ;
+    rdfs:range pqc:Sector .
+
+pqc:hasPriorityRecommendation a owl:ObjectProperty ;
+    rdfs:domain pqc:Organisation ;
+    rdfs:range pqc:PriorityRecommendation .
+
+pqc:hasRiskAssessment a owl:ObjectProperty ;
+    rdfs:domain pqc:Organisation ;
+    rdfs:range pqc:RiskAssessment ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+pqc:CryptoInventory a owl:Class .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> a swrl:Variable .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> a swrl:Variable .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> a swrl:Variable .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> a swrl:Variable .
+
+pqc:hasReadinessIssue a owl:ObjectProperty ;
+    rdfs:domain pqc:Organisation ;
+    rdfs:range pqc:ReadinessIssue .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> a swrl:Variable .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> a swrl:Variable .
+
+pqc:Organisation a owl:Class .
+
+<http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> a swrl:Variable .
+
+[] a swrl:Imp ;
+    rdfs:label "S29" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Aviation: Inventory + Crypto-Agility weak, Vendor strong -> prioritise Crypto-Agility." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:Aviation ;
+                            swrl:propertyPredicate pqc:belongsToSector ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 pqc:WeakInventoryIssue ;
+                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 pqc:WeakCryptoAgilityIssue ;
+                                            swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                    swrl:propertyPredicate pqc:hasVendor ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                            swrl:classPredicate pqc:Vendor ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/vs> ;
+                                                                    swrl:propertyPredicate pqc:vendorPQCScore ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                                            swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/vs> 69 ) ;
+                                                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:PrioritiseCryptoAgility ;
+                    swrl:propertyPredicate pqc:hasPriorityRecommendation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S9" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Positive representative band: Inventory, Vendor readiness, and Crypto-Agility all >69 -> adjusted Risk = 70." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                            swrl:propertyPredicate pqc:hasInventory ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:ClassAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                    swrl:classPredicate pqc:CryptoInventory ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/iscore> ;
+                                            swrl:propertyPredicate pqc:inventoryScore ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:BuiltinAtom ;
+                                                    swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/iscore> 69 ) ;
+                                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                            swrl:propertyPredicate pqc:hasVendor ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:ClassAtom ;
+                                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                                    swrl:classPredicate pqc:Vendor ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/vscore> ;
+                                                                            swrl:propertyPredicate pqc:vendorPQCScore ] ;
+                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                            rdf:first [ a swrl:BuiltinAtom ;
+                                                                                    swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/vscore> 69 ) ;
+                                                                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                                                            rdf:rest [ a swrl:AtomList ;
+                                                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                                                                            swrl:propertyPredicate pqc:hasCryptoAgility ] ;
+                                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                                            rdf:first [ a swrl:ClassAtom ;
+                                                                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                                                                                    swrl:classPredicate pqc:CryptoAgility ] ;
+                                                                                            rdf:rest [ a swrl:AtomList ;
+                                                                                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                                                                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ascore> ;
+                                                                                                            swrl:propertyPredicate pqc:cryptoAgilityScore ] ;
+                                                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                                                            rdf:first [ a swrl:BuiltinAtom ;
+                                                                                                                    swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ascore> 69 ) ;
+                                                                                                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                                                                                            rdf:rest [ a swrl:AtomList ;
+                                                                                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                                                                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                                                                                                                            swrl:propertyPredicate pqc:hasRiskAssessment ] ;
+                                                                                                                    rdf:rest () ] ] ] ] ] ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:argument2 70 ;
+                    swrl:propertyPredicate pqc:adjustedRiskScore ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S19" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:Healthcare ;
+                            swrl:propertyPredicate pqc:belongsToSector ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 pqc:WeakInventoryIssue ;
+                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 pqc:WeakVendorReadinessIssue ;
+                                            swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                    rdf:rest () ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:PrioritiseCryptoInventory ;
+                    swrl:propertyPredicate pqc:hasPriorityRecommendation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S5" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:classPredicate pqc:RiskAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                            swrl:argument2 true ;
+                            swrl:propertyPredicate pqc:riskAssessmentComplete ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:ClassAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:classPredicate pqc:Organisation ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                                            swrl:propertyPredicate pqc:hasRiskAssessment ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                                                    swrl:propertyPredicate pqc:hasMigrationPlanning ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                    swrl:argument2 false ;
+                    swrl:propertyPredicate pqc:migrationReadinessLow ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S11" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                    swrl:classPredicate pqc:CryptoInventory ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:inventoryScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 40 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                                    swrl:propertyPredicate pqc:hasInventory ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:WeakInventoryIssue ;
+                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S28" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Aviation: Inventory + Vendor weak, Crypto-Agility strong -> prioritise Vendor assessment." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:Aviation ;
+                            swrl:propertyPredicate pqc:belongsToSector ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 pqc:WeakInventoryIssue ;
+                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 pqc:WeakVendorReadinessIssue ;
+                                            swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                                    swrl:propertyPredicate pqc:hasCryptoAgility ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                                            swrl:classPredicate pqc:CryptoAgility ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ags> ;
+                                                                    swrl:propertyPredicate pqc:cryptoAgilityScore ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                                            swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ags> 69 ) ;
+                                                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:PrioritiseVendorAssessment ;
+                    swrl:propertyPredicate pqc:hasPriorityRecommendation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S14" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                    swrl:classPredicate pqc:Vendor ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:vendorPQCScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 40 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                    swrl:propertyPredicate pqc:hasVendor ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:AssessVendorPQCReadiness ;
+                    swrl:propertyPredicate pqc:hasRecommendedAction ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S7" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                    swrl:classPredicate pqc:Vendor ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:vendorPQCScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 40 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                    swrl:propertyPredicate pqc:hasVendor ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                                                            swrl:propertyPredicate pqc:hasRiskAssessment ] ;
+                                                    rdf:rest () ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:argument2 45 ;
+                    swrl:propertyPredicate pqc:adjustedRiskScore ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S2" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:propertyPredicate pqc:hasRiskAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                            swrl:argument2 false ;
+                            swrl:propertyPredicate pqc:riskAssessmentComplete ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                                    swrl:propertyPredicate pqc:hasMigrationPlanning ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                                            swrl:classPredicate pqc:RiskAssessment ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:ClassAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:classPredicate pqc:Organisation ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                    swrl:argument2 true ;
+                    swrl:propertyPredicate pqc:migrationReadinessLow ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S15" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                    swrl:classPredicate pqc:MigrationPlanning ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:adjustedMigrationScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 60 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                                                    swrl:propertyPredicate pqc:hasMigrationPlanning ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:InitialStage ;
+                    swrl:propertyPredicate pqc:hasReadinessStage ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S27" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Finance: all three weaknesses -> prioritise Crypto-Agility." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:Finance ;
+                            swrl:propertyPredicate pqc:belongsToSector ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 pqc:WeakInventoryIssue ;
+                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 pqc:WeakVendorReadinessIssue ;
+                                            swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 pqc:WeakCryptoAgilityIssue ;
+                                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:PrioritiseCryptoAgility ;
+                    swrl:propertyPredicate pqc:hasPriorityRecommendation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S30" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Aviation: Vendor + Crypto-Agility weak, Inventory strong -> prioritise Vendor assessment." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:Aviation ;
+                            swrl:propertyPredicate pqc:belongsToSector ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 pqc:WeakVendorReadinessIssue ;
+                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 pqc:WeakCryptoAgilityIssue ;
+                                            swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                                    swrl:propertyPredicate pqc:hasInventory ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                                            swrl:classPredicate pqc:CryptoInventory ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ins> ;
+                                                                    swrl:propertyPredicate pqc:inventoryScore ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                                            swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ins> 69 ) ;
+                                                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:PrioritiseVendorAssessment ;
+                    swrl:propertyPredicate pqc:hasPriorityRecommendation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S4" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                    swrl:classPredicate pqc:CryptoInventory ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                            swrl:argument2 true ;
+                            swrl:propertyPredicate pqc:inventoryComplete ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:ClassAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:classPredicate pqc:Organisation ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                            swrl:propertyPredicate pqc:hasInventory ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                                                    swrl:propertyPredicate pqc:hasRiskAssessment ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:argument2 true ;
+                    swrl:propertyPredicate pqc:riskAssessmentComplete ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S3" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                    swrl:classPredicate pqc:Vendor ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                            swrl:argument2 true ;
+                            swrl:propertyPredicate pqc:vendorUsesNonPQC ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:ClassAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:classPredicate pqc:Organisation ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                            swrl:propertyPredicate pqc:hasVendor ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                                                    swrl:propertyPredicate pqc:hasRiskAssessment ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:argument2 false ;
+                    swrl:propertyPredicate pqc:riskAssessmentComplete ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S20" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:Healthcare ;
+                            swrl:propertyPredicate pqc:belongsToSector ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                    swrl:propertyPredicate pqc:hasInventory ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                            swrl:classPredicate pqc:CryptoInventory ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                                    swrl:propertyPredicate pqc:inventoryScore ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                            swrl:arguments [ a rdf:List ;
+                                                                    rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                                                    rdf:rest [ a rdf:List ;
+                                                                            rdf:first 39 ;
+                                                                            rdf:rest () ] ] ;
+                                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                                    swrl:argument2 pqc:WeakVendorReadinessIssue ;
+                                                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                                            rdf:rest () ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:PrioritiseVendorAssessment ;
+                    swrl:propertyPredicate pqc:hasPriorityRecommendation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S12" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                    swrl:classPredicate pqc:CryptoInventory ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:inventoryScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 40 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                                    swrl:propertyPredicate pqc:hasInventory ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:CompleteCryptoInventory ;
+                    swrl:propertyPredicate pqc:hasRecommendedAction ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S26" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Finance: Vendor + Crypto-Agility weak, Inventory strong -> prioritise Crypto-Agility." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:Finance ;
+                            swrl:propertyPredicate pqc:belongsToSector ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 pqc:WeakVendorReadinessIssue ;
+                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 pqc:WeakCryptoAgilityIssue ;
+                                            swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                                    swrl:propertyPredicate pqc:hasInventory ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                                            swrl:classPredicate pqc:CryptoInventory ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ins> ;
+                                                                    swrl:propertyPredicate pqc:inventoryScore ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                                            swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ins> 69 ) ;
+                                                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:PrioritiseCryptoAgility ;
+                    swrl:propertyPredicate pqc:hasPriorityRecommendation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S17" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                    swrl:classPredicate pqc:MigrationPlanning ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:adjustedMigrationScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 69 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                                                    swrl:propertyPredicate pqc:hasMigrationPlanning ] ;
+                                            rdf:rest ( [ a swrl:BuiltinAtom ;
+                                                        swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> 85 ) ;
+                                                        swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ) ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:TransitionReadyStage ;
+                    swrl:propertyPredicate pqc:hasReadinessStage ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S22" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "A weak Crypto-Agility issue produces a generic remediation recommendation." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:WeakCryptoAgilityIssue ;
+                            swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                    rdf:rest () ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:ImproveCryptoAgility ;
+                    swrl:propertyPredicate pqc:hasRecommendedAction ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S13" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                    swrl:classPredicate pqc:Vendor ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:vendorPQCScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 40 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                    swrl:propertyPredicate pqc:hasVendor ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:WeakVendorReadinessIssue ;
+                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S21" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Weak Crypto-Agility (<40) produces an explicit readiness issue." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                            swrl:propertyPredicate pqc:hasCryptoAgility ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:ClassAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                    swrl:classPredicate pqc:CryptoAgility ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ags> ;
+                                            swrl:propertyPredicate pqc:cryptoAgilityScore ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:BuiltinAtom ;
+                                                    swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ags> 40 ) ;
+                                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:WeakCryptoAgilityIssue ;
+                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S25" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Finance: Inventory + Crypto-Agility weak, Vendor strong -> prioritise Crypto-Agility." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:Finance ;
+                            swrl:propertyPredicate pqc:belongsToSector ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 pqc:WeakInventoryIssue ;
+                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 pqc:WeakCryptoAgilityIssue ;
+                                            swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                    swrl:propertyPredicate pqc:hasVendor ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                            swrl:classPredicate pqc:Vendor ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/vs> ;
+                                                                    swrl:propertyPredicate pqc:vendorPQCScore ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                                            swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/vs> 69 ) ;
+                                                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:PrioritiseCryptoAgility ;
+                    swrl:propertyPredicate pqc:hasPriorityRecommendation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S31" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Aviation: all three weaknesses -> prioritise Vendor assessment." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:Aviation ;
+                            swrl:propertyPredicate pqc:belongsToSector ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 pqc:WeakInventoryIssue ;
+                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 pqc:WeakVendorReadinessIssue ;
+                                            swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 pqc:WeakCryptoAgilityIssue ;
+                                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:PrioritiseVendorAssessment ;
+                    swrl:propertyPredicate pqc:hasPriorityRecommendation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S6" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                    swrl:classPredicate pqc:CryptoInventory ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:inventoryScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 40 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                                    swrl:propertyPredicate pqc:hasInventory ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                                                            swrl:propertyPredicate pqc:hasRiskAssessment ] ;
+                                                    rdf:rest () ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:argument2 45 ;
+                    swrl:propertyPredicate pqc:adjustedRiskScore ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S16" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                    swrl:classPredicate pqc:MigrationPlanning ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:adjustedMigrationScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 59 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments [ a rdf:List ;
+                                                    rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                                    rdf:rest [ a rdf:List ;
+                                                            rdf:first 70 ;
+                                                            rdf:rest () ] ] ;
+                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:ClassAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:classPredicate pqc:Organisation ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                                                            swrl:propertyPredicate pqc:hasMigrationPlanning ] ;
+                                                    rdf:rest () ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:DevelopingStage ;
+                    swrl:propertyPredicate pqc:hasReadinessStage ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S24" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Finance: Inventory + Vendor weak, Crypto-Agility strong -> prioritise Cryptographic Inventory." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:Finance ;
+                            swrl:propertyPredicate pqc:belongsToSector ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 pqc:WeakInventoryIssue ;
+                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 pqc:WeakVendorReadinessIssue ;
+                                            swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                                    swrl:propertyPredicate pqc:hasCryptoAgility ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                                            swrl:classPredicate pqc:CryptoAgility ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ags> ;
+                                                                    swrl:propertyPredicate pqc:cryptoAgilityScore ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                                            swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ags> 69 ) ;
+                                                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:PrioritiseCryptoInventory ;
+                    swrl:propertyPredicate pqc:hasPriorityRecommendation ] ;
+            rdf:rest () ] .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( pqc:InitialStage pqc:DevelopingStage pqc:TransitionReadyStage pqc:AdvancedStage ) .
+
+[] a swrl:Imp ;
+    rdfs:label "S32" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Weak Crypto-Agility (<40) acts as an upstream dependency condition and infers adjusted Risk = 45." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                            swrl:propertyPredicate pqc:hasCryptoAgility ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:ClassAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                    swrl:classPredicate pqc:CryptoAgility ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/agilityVar> ;
+                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ascore> ;
+                                            swrl:propertyPredicate pqc:cryptoAgilityScore ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:BuiltinAtom ;
+                                                    swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/ascore> 40 ) ;
+                                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                                                            swrl:propertyPredicate pqc:hasRiskAssessment ] ;
+                                                    rdf:rest () ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:argument2 45 ;
+                    swrl:propertyPredicate pqc:adjustedRiskScore ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S10" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:classPredicate pqc:RiskAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:adjustedRiskScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 69 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                                                    swrl:propertyPredicate pqc:hasRiskAssessment ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                                                            swrl:propertyPredicate pqc:hasMigrationPlanning ] ;
+                                                    rdf:rest () ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                    swrl:argument2 75 ;
+                    swrl:propertyPredicate pqc:adjustedMigrationScore ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S8" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:classPredicate pqc:RiskAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:adjustedRiskScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 50 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                                                    swrl:propertyPredicate pqc:hasRiskAssessment ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                                                            swrl:propertyPredicate pqc:hasMigrationPlanning ] ;
+                                                    rdf:rest () ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                    swrl:argument2 50 ;
+                    swrl:propertyPredicate pqc:adjustedMigrationScore ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S23" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "Healthcare: Inventory + Crypto-Agility weak, Vendor strong -> prioritise Cryptographic Inventory." ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:classPredicate pqc:Organisation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                            swrl:argument2 pqc:Healthcare ;
+                            swrl:propertyPredicate pqc:belongsToSector ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 pqc:WeakInventoryIssue ;
+                                    swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:argument2 pqc:WeakCryptoAgilityIssue ;
+                                            swrl:propertyPredicate pqc:hasReadinessIssue ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                    swrl:propertyPredicate pqc:hasVendor ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:ClassAtom ;
+                                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                            swrl:classPredicate pqc:Vendor ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/v> ;
+                                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/vs> ;
+                                                                    swrl:propertyPredicate pqc:vendorPQCScore ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                                            swrl:arguments ( <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/vs> 69 ) ;
+                                                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:PrioritiseCryptoInventory ;
+                    swrl:propertyPredicate pqc:hasPriorityRecommendation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S18" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                    swrl:classPredicate pqc:MigrationPlanning ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                            swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                            swrl:propertyPredicate pqc:adjustedMigrationScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 84 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/m> ;
+                                                    swrl:propertyPredicate pqc:hasMigrationPlanning ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 pqc:AdvancedStage ;
+                    swrl:propertyPredicate pqc:hasReadinessStage ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S1" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:propertyPredicate pqc:hasRiskAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                            swrl:argument2 false ;
+                            swrl:propertyPredicate pqc:inventoryComplete ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                    swrl:argument2 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                    swrl:propertyPredicate pqc:hasInventory ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/o> ;
+                                            swrl:classPredicate pqc:Organisation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:ClassAtom ;
+                                                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/i> ;
+                                                    swrl:classPredicate pqc:CryptoInventory ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <http://www.semanticweb.org/gursi17/ontologies/2026/3/untitled-ontology-2/r> ;
+                    swrl:argument2 false ;
+                    swrl:propertyPredicate pqc:riskAssessmentComplete ] ;
+            rdf:rest () ] .
+

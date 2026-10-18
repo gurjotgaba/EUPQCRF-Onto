@@ -1,0 +1,17 @@
+Test,Inputs / scope,Observed/expected result,Outcome,Evidence
+Clean master structure,v1.4 corrected master,Entities and S1-S32 visible; no SWRL syntax errors,PASS,Direct observation
+OWL consistency,SWRL-free copy,No inconsistency or unexpected unsatisfiable-class error under HermiT 1.4.3.456,PASS,Direct observation
+Healthcare IVA,I=30; V=20; A=30; baseline Risk=70; baseline Migration=75,adjusted Risk=45; adjusted Migration=50; Initial; three issues/actions; priority=PrioritiseCryptoInventory,PASS,Direct observation
+All-strong control,I=80; V=80; A=80; baseline Risk=70; baseline Migration=75,adjusted Risk=70; adjusted Migration=75; TransitionReady; no weak issues/actions/priority,PASS,Direct observation
+Healthcare I,Inventory only weak,WeakInventoryIssue; CompleteCryptoInventory; Initial,PASS,Screenshot-confirmed
+Healthcare V,Vendor only weak,WeakVendorReadinessIssue; AssessVendorPQCReadiness; Initial; PrioritiseVendorAssessment,PASS,Screenshot-confirmed
+Healthcare A,Crypto-Agility only weak,WeakCryptoAgilityIssue; ImproveCryptoAgility; Initial,PASS,Screenshot-confirmed
+Healthcare remaining combinations,"IV, IA, VA",Expected issue/action/stage/priority behaviour,PASS,User-confirmed during validation
+Finance IVA,I+V+A weak,Initial; three issues/actions; PrioritiseCryptoAgility,PASS,Screenshot-confirmed
+Finance IA,I+A weak; V strong,Initial; Inventory and Crypto-Agility issues/actions; PrioritiseCryptoAgility,PASS,Screenshot-confirmed
+Aviation IVA,I+V+A weak,Initial; three issues/actions; PrioritiseVendorAssessment,PASS,Screenshot-confirmed
+Aviation IA,I+A weak; V strong,Initial; Inventory and Crypto-Agility issues/actions; PrioritiseCryptoAgility,PASS,Screenshot-confirmed
+Representative stage fixtures,"50, 65, 75, 90","Initial, Developing, TransitionReady, Advanced",PASS,User-confirmed
+Stage boundaries,59/60/61; 69/70/71; 84/85/86,Correct threshold switching,PASS,User-confirmed for all nine
+Inventory intermediate boundary,Inventory=40 with Vendor=80 and Agility=80,"No adjusted Risk, adjusted Migration, or stage generated",PASS (limitation observed),Direct observation
+Inventory strong boundary,69/70/71 with Vendor=80 and Agility=80,69 no strong branch; 70 and 71 strong branch -> adjusted Risk 70 -> adjusted Migration 75 -> TransitionReady,PASS,User-confirmed

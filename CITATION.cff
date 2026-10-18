@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use EUPQCRF-Onto or its validation artefacts, please cite this repository. The citation can be updated to the published article once a DOI is available."
+title: "EUPQCRF-Onto: An Ontology-Driven Dependency- and Context-Aware Framework for Post-Quantum Cryptography Readiness Assessment"
+type: software
+version: "1.4"
+date-released: 2026-10-18
+license: CC-BY-4.0
+authors:
+  - given-names: "Gurjot Singh"
+    family-names: "Gaba"
+    orcid: "https://orcid.org/0000-0002-0732-1478"
+  - given-names: "Šarūnas"
+    family-names: "Grigaliūnas"
+  - given-names: "Rasa"
+    family-names: "Brūzgienė"
+  - given-names: "Tautvydas"
+    family-names: "Bakšys"
+  - given-names: "Laura"
+    family-names: "Subačienė"
+  - given-names: "Ligita"
+    family-names: "Zailskaitė-Jakštė"
+keywords:
+  - post-quantum cryptography
+  - PQC readiness
+  - ontology
+  - OWL
+  - SWRL
+  - dependency modelling
+  - sector-aware reasoning
+  - explainable decision support

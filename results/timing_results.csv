@@ -1,0 +1,17 @@
+Scenario,Run,Export_ms,Drools_ms,Materialisation_ms,Total_ms,Inferred_axioms
+Healthcare IVA,1,505,225,46,776,186
+Healthcare IVA,2,545,225,23,793,186
+Healthcare IVA,3,478,113,9,600,186
+Healthcare IVA,MEDIAN,505,225,23,776,186
+Finance IVA,1,475,116,8,599,186
+Finance IVA,2,501,99,6,606,186
+Finance IVA,3,459,83,6,548,186
+Finance IVA,MEDIAN,475,99,6,599,186
+Aviation IVA,1,487,110,10,607,186
+Aviation IVA,2,476,93,9,578,186
+Aviation IVA,3,470,90,9,569,186
+Aviation IVA,MEDIAN,476,93,9,578,186
+All-Strong,1,510,92,7,609,179
+All-Strong,2,455,78,5,538,179
+All-Strong,3,493,77,7,577,179
+All-Strong,MEDIAN,493,78,7,577,179
